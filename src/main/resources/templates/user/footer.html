@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="footer-container">
+    <footer>
+        <div class="footer-title">
+            <p>SHIPMENTS TO ALL THE COUNTRY. MINIMUM PURCHASE OF $30</p>
+        </div>
+        <div class="footer-content">
+            <img src="/user/img/logo.png" alt="Royal Candle Logo">
+            <nav>
+                <ul>
+                    <li><a th:href="@{/user/products}">Candles</a></li>
+                    <li><a th:href="@{/user/cart}">Cart</a></li>
+                    <li><a th:href="@{/user/contact-us}">Contact Us</a></li>
+                </ul>
+            </nav>
+            <a th:if="${#authorization.expression('isAnonymous()')}" href="/login">
+                <button>Login</button>
+            </a>
+
+            <!-- Khi đã đăng nhập -->
+            <span th:if="${#authorization.expression('isAuthenticated()')}">
+    Xin chào, <span sec:authentication="principal.username"></span>
+</span>
+            <div>
+                <p class="footer-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                    tempor incididunt ut labore et
+                    dolore magna aliqua.
+                    Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel
+                    facilisis.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

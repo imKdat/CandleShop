@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang không tồn tại</title>
+</head>
+<body class="error-page">
+        <h1>404</h1>
+        <p>Xin lỗi, trang bạn đang tìm kiếm không tồn tại.</p>
+        <a th:href="@{/}">Quay về trang chủ</a>
+</body>
+</html>
+<style>
+    /* Chỉ áp dụng CSS cho trang 404 */
+    .error-page {
+        text-align: center;
+        background: #f8d7da; /* Màu nền riêng */
+        font-family: Arial, sans-serif;
+        height: 100vh; /* Chiều cao toàn màn hình */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .error-page h1 {
+        font-size: 100px;
+        color: #721c24;
+        margin-bottom: 10px;
+    }
+
+    .error-page p {
+        font-size: 20px;
+        color: #721c24;
+    }
+
+    .error-page a {
+        text-decoration: none;
+        color: white;
+        background: #721c24;
+        padding: 10px 20px;
+        border-radius: 5px;
+        margin-top: 10px;
+        display: inline-block;
+    }
+
+    .error-page a:hover {
+        background: #5a1a1a;
+    }
+</style>
+

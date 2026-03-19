@@ -1,0 +1,56 @@
+# BUILD
+target/
+build/
+out/
+
+# MAVEN WRAPPER
+!.mvn/wrapper/maven-wrapper.jar
+
+# KEEP TARGET IN SRC
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+.vscode/
+
+.project
+.classpath
+.settings/
+
+# SPRING TOOL SUITE
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+
+# NETBEANS
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# LOG
+*.log
+logs/
+
+# ENV (QUAN TRỌNG)
+.env
+application-local.yml
+application-dev.yml
+application-prod.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# JAVA
+*.class
+
+# TEST
+/coverage/

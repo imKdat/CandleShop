@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Khách Hàng</title>
+</head>
+<body>
+<div layout:fragment="main-content2">
+    <div class="container">
+        <h2>Thêm Khách Hàng</h2>
+
+        <form th:action="@{/admin/customer/add}" method="post" th:object="${customer}" class="customer-form">
+            <label for="name_company">Tên Công Ty:</label>
+            <input type="text" id="name_company" th:field="*{name_company}" required>
+            <span class="error" th:if="${#fields.hasErrors('name_company')}" th:errors="*{name_company}"></span>
+
+            <label for="address">Địa Chỉ:</label>
+            <input type="text" id="address" th:field="*{address}" required>
+            <span class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+
+            <label for="city">Thành Phố:</label>
+            <input type="text" id="city" th:field="*{city}" required>
+            <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+
+            <label for="region">Vùng:</label>
+            <input type="text" id="region" th:field="*{region}">
+
+            <label for="zipcode">Mã Bưu Chính:</label>
+            <input type="text" id="zipcode" th:field="*{zipcode}">
+            <span class="error" th:if="${#fields.hasErrors('zipcode')}" th:errors="*{zipcode}"></span>
+
+            <label for="country">Quốc Gia:</label>
+            <input type="text" id="country" th:field="*{country}" required>
+            <span class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></span>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn-submit">Lưu</button>
+                <a th:href="@{/admin/customers}" class="btn-cancel">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+
+<!-- CSS ĐƯỢC ĐẶT DƯỚI THẺ </html> -->
+<style>
+    body {
+        margin: 0;
+        background: #c5beaf;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        width: 50%;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .customer-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .btn-submit {
+        background-color: #28a745;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        background-color: #218838;
+    }
+
+    .btn-cancel {
+        background-color: #dc3545;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-cancel:hover {
+        background-color: #c82333;
+    }
+    .error {
+        color: red;
+        font-size: 14px;
+    }
+</style>

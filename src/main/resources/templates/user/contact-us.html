@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org" xmlns:layout="https://www.ultraq.net.nz"
+      layout:decorate="~{/user/layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Grilled & Skewers</title>
+
+</head>
+<body>
+<div layout:fragment="main-content">
+    <section class="contact-section">
+        <h2 class="contact-title">Contact Us</h2>
+        <p class="contact-description">Feel free to reach out to us for reservations or inquiries.</p>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Our Location</h3>
+                <p>1135 Đ. Lê Đức Thọ, Phường 5, Gò Vấp, Hồ Chí Minh</p>
+                <h3>Phone</h3>
+                <p>+113</p>
+                <h3>Email</h3>
+                <p>tiepnhanphananhkiennghi@mps.gov.vn</p>
+            </div>
+
+            <div class="contact-map">
+                <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.95592831531745!3d-37.81720997975186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0x5045675218ce6e0!2sMelbourne%2C%20Australia!5e0!3m2!1sen!2sus!4v1603241284540!5m2!1sen!2sus"
+                        allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
+<style>
+    .contact-section {
+        text-align: center;
+        padding: 50px 20px;
+        background-color: #fff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+
+    .contact-title {
+        font-size: 36px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .contact-description {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 40px;
+    }
+
+    .contact-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1000px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-info {
+        width: 45%;
+        text-align: left;
+    }
+
+    .contact-info h3 {
+        font-size: 22px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .contact-info p {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    .contact-map {
+        width: 50%;
+    }
+
+    .contact-map iframe {
+        width: 100%;
+        height: 300px;
+        border-radius: 10px;
+    }
+</style>

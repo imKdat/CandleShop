@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sản phẩm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div layout:fragment="main-content2">
+    <div class="container">
+        <h2>Danh sách sản phẩm</h2>
+
+        <!-- Nút Thêm sản phẩm -->
+        <div class="add-product">
+            <a th:href="@{/admin/add-product}">
+                <button class="add-btn">Thêm sản phẩm</button>
+            </a>
+        </div>
+
+        <table class="product-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Quantity</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${productsList}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.quantity}"></td>
+                <td th:text="${product.description}"></td>
+                <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT') + ' VNĐ'}"></td>
+                <td>
+                    <!-- Nút Sửa -->
+                    <a th:href="@{/admin/update(id=${product.id})}">
+                        <button class="edit-btn">Sửa</button>
+                    </a>
+
+                    <!-- Nút Xóa -->
+                    <form th:action="@{/admin/delete(id=${product.id})}" method="get" style="display:inline;">
+                        <input type="hidden" name="id" th:value="${product.id}" />
+                        <button type="submit" class="delete-btn" onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                            Xóa
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
+
+<style>
+    body {
+        margin: 0;
+        background: #c5beaf;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        width: 80%;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .add-product {
+        text-align: right;
+        margin-bottom: 10px;
+    }
+
+    .add-btn {
+        background-color: #28a745;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .product-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .product-table th, .product-table td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .product-table th {
+        background-color: #353839;
+        color: white;
+    }
+
+    .edit-btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .delete-btn {
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .delete-btn:hover, .edit-btn:hover, .add-btn:hover {
+        opacity: 0.8;
+    }
+</style>

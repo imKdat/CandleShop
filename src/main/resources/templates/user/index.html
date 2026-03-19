@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="https://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{user/layout}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Website</title>
+
+</head>
+<body>
+<div layout:fragment="main-content">
+    <main>
+
+        <section class="order-section">
+            <div class="order-content">
+                <h1>CREATE AN AMBIANCE
+                    IN EACH OF YOUR SPACES WITH OUR HARMONIC PRODUCTS</h1>
+                <p class="description">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et
+                    dolore magna aliqua.
+                    Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel
+                    facilisis.
+                </p>
+                <div class="features">
+                    <p>Seasonal promotions</p>
+                    <p>Free shipping</p>
+                    <p>Gift items</p>
+                    <p>Membership</p>
+                </div>
+            </div>
+            <div class="order-image">
+                <img src="/user/img/img1.png" alt="Candle">
+            </div>
+        </section>
+        <section class="gift-section">
+            <div class="gift-image">
+                <img src="/user/img/image4.png" alt="Gift Box">
+            </div>
+            <div class="gift-content">
+                <h2>MAKE A SPECIAL GIFT AND SEND YOUR FAVORITE CANDLE</h2>
+                <p>AROMATIZE YOUR SPACES</p>
+                <p class="discount">30% DISCOUNT</p>
+                <a th:href="@{/user/products}">
+                    <button>BUY NOW</button>
+                </a>
+            </div>
+        </section>
+        <section class="product-info-section">
+            <div class="product-details">
+                <h2>INDIVIDUAL BOX, PERFECT FOR DECORATING SPACES</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                    et
+                    dolore magna aliqua.
+                    Quis ipsum suspendisse ultrices gravida. Risus commodo viverra maecenas accumsan lacus vel
+                    facilisis.
+                </p>
+                <a th:href="@{/user/products}">
+                    <button class="new-image-button">NEW IMAGE</button>
+                </a>
+            </div>
+            <div class="product-images">
+                <img src="/user/img/image4-Photoroom.png" alt="Candle 1">
+            </div>
+
+        </section>
+    </main>
+</div>
+
+
+</body>
+</html>

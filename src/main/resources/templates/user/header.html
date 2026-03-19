@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<header>
+    <a th:href="@{/}">
+        <div class="logo">
+            <img th:src="@{/user/img/logo.png}" alt="Royal Candle Logo">
+        </div>
+    </a>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/user/products}">Candles</a></li>
+            <li><a th:href="@{/user/cart}">Cart</a></li>
+            <li><a th:href="@{/user/contact-us}">Contact Us</a></li>
+        </ul>
+    </nav>
+    <div class="social">
+        <a href="https://www.facebook.com"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com"><i class="bi bi-instagram"></i></a>
+        <a href="https://x.com/?lang=vi"><i class="bi bi-twitter"></i></a>
+    </div>
+    <div class="account">
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-danger" onclick="return confirm(' Bạn có muốn đăng xuất ?');">
+                Xin chào <span sec:authentication="principal.username"></span>
+            </button>
+        </form>
+        <a th:href="@{/admin/home}" sec:authorize="hasRole('MANAGER')">
+            <button>AdminPage</button>
+        </a></div>
+</header>
+
+</body>
+</html>

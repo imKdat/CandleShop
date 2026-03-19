@@ -1,0 +1,323 @@
+body {
+    margin: 0;
+    background-image: url("../img/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Zen Kaku Gothic Antique', sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 10px 0; /* Giảm padding dọc */
+    font-weight: 700;
+}
+
+
+.logo img {
+    height: 150px; /* Giảm chiều cao logo */
+    margin-right: 20px; /* Thêm khoảng cách bên phải logo */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin-left: 10px; /* Giảm khoảng cách bên trái nav */
+}
+
+nav li {
+    margin-right: 50px; /* Giảm khoảng cách giữa các li */
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    padding-left: 400px; /* Giảm khoảng cách bên trái social */
+}
+
+.social i {
+    font-size: 20px;
+    margin-left: 5px;
+    color: #333;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    padding-left: 20px; /* Giảm khoảng cách bên trái account */
+    flex-direction: column;
+}
+
+.account a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 0;
+    cursor: pointer;
+}
+.account button {
+    background-color: #353839;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    padding: 5px 20px;
+    cursor: pointer;
+    border-radius: 20px; /* Bo góc nhẹ */
+    transition: 0.3s;
+}
+
+.account button:hover {
+    background-color: #25282a; /* Hiệu ứng hover */
+}
+.order-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px 50px; /* Giảm padding dọc và ngang */
+}
+
+.order-content {
+    max-width: 500px;
+}
+
+.order-content h1 {
+    font-size: 30px; /* Giảm kích thước tiêu đề */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.order-content h2 {
+    font-size: 24px; /* Giảm kích thước tiêu đề */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #353839;
+    font-weight: 500;
+}
+
+.order-content input {
+    padding: 5px;
+    width: 587px; /* Giảm chiều rộng input */
+    margin-bottom: 5px; /* Giảm khoảng cách dưới input */
+}
+
+.order-content button {
+    color: #ffffff;
+    font-size: 18px; /* Giảm kích thước nút */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: 600px; /* Giảm chiều rộng nút */
+    height: 30px; /* Giảm chiều cao nút */
+    background-color: #353839;
+    border: 5px solid #353839;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.description {
+    width: 600px; /* Giảm chiều rộng description */
+    font-size: 14px; /* Giảm kích thước văn bản */
+    line-height: 1.4; /* Giảm khoảng cách dòng */
+    color: #ffffff;
+    font-weight: 400;
+    padding-bottom: 10px; /* Thêm padding dưới description */
+    margin-bottom: 10px;
+}
+
+.features {
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #353839;
+    font-weight: 700; /* Thêm in đậm */
+}
+
+.order-image img {
+    height: 500px; /* Giảm chiều cao hình ảnh */
+    margin-left: 350px; /* Giảm khoảng cách bên trái hình ảnh */
+    margin-bottom: 100px; /* Giảm khoảng cách dưới hình ảnh */
+}
+
+.gift-section {
+    display: flex;
+    flex-direction: column; /* Xếp phần tử theo chiều dọc */
+    align-items: center; /* Căn giữa nội dung */
+    text-align: center;
+    margin-top: -150px;
+
+}
+
+.gift-image img {
+    height: 450px;
+    width: 450px;
+    display: block;
+}
+
+.gift-content {
+    max-width: 350px;
+    text-align: center;
+    margin-top: -100px; /* Giảm khoảng cách giữa ảnh và nội dung */
+}
+
+.gift-content h2 {
+    margin-bottom: 5px; /* Giảm khoảng cách dưới tiêu đề */
+}
+
+.gift-content p {
+    margin-bottom: 5px; /* Giảm khoảng cách giữa các đoạn văn */
+}
+
+.discount {
+    font-size: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #353839;
+    font-weight: 500;
+}
+
+.gift-content button {
+    width: 250px;
+    height: 40px;
+    padding: 8px;
+    background-color: #c5beaf;
+    margin-top: 5px; /* Giảm khoảng cách trên nút */
+    cursor: pointer;
+}
+
+
+.product-info-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 150px; /* Kéo lên 150px */
+    margin-left: 10px;
+}
+
+.product-images {
+    display: flex; /* Sửa lỗi thiếu thuộc tính display */
+    flex-direction: column;
+    align-items: center; /* Căn giữa hình ảnh */
+}
+
+.product-images img {
+    width: 300px; /* Giảm kích thước hình ảnh */
+    height: 300px; /* Đảm bảo giữ nguyên tỉ lệ */
+    object-fit: cover; /* Đảm bảo hình ảnh hiển thị đẹp */
+    border-radius: 5px; /* Làm tròn góc nhẹ */
+    margin-bottom: 10px; /* Tạo khoảng cách giữa các hình */
+}
+
+.product-details {
+    max-width: 400px;
+}
+
+.product-details h2 {
+    margin-bottom: 20px;
+}
+
+.product-details p {
+    margin-bottom: 20px;
+}
+
+.new-image-button {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.footer-container {
+    text-align: center; /* Canh giữa footer theo chiều ngang */
+}
+
+footer {
+    max-width: calc(100% - 100px); /* Giảm chiều rộng footer */
+    display: inline-block; /* Thu nhỏ footer vừa với nội dung */
+    margin: 0 auto; /* Canh giữa footer theo chiều ngang */
+    padding: 10px; /* Thêm padding cho nội dung footer */
+    font-size: 14px; /* Giảm kích thước font chữ */
+    border: #333333 solid 5px;
+}
+
+.footer-title {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footer-content img {
+    height: 200px;
+    display: block;
+    margin: -15px auto 0;
+}
+
+.footer-content nav {
+    display: flex;
+    justify-content: center; /* Canh giữa theo chiều ngang */
+    font-size: 16px; /* Tăng kích thước font chữ */
+    margin-top: -10px;
+}
+
+.footer-content a {
+    font-size: 15px;
+    letter-spacing: 0px;
+    text-transform: uppercase;
+    color: #353839;
+    font-weight: 700;
+    cursor: pointer; /* Thêm cursor pointer để hiển thị nút có thể bấm */
+}
+
+.footer-content a button {
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #353839;
+    font-weight: 700;
+    background-color: #c5beaf;
+    margin-top: 50px; /* Đơn giản hóa margin */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* Thêm cursor pointer để hiển thị nút có thể bấm */
+}
+
+/* Thêm hover effect (tùy chọn) */
+.footer-content a button:hover {
+    background-color: #b1a99a; /* Màu nền khi hover */
+}
+
+.footer-content a {
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #353839;
+    font-weight: 700;
+    margin: 0 auto; /* Đơn giản hóa margin */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* Thêm cursor pointer để hiển thị nút có thể bấm */
+}
+
+.footer-description {
+    width: 1058px;
+    height: auto; /* Tự động theo nội dung */
+    font-size: 15px;
+    color: #383838;
+    font-weight: 400;
+    text-align: center;
+    margin: 0 auto;
+    padding-bottom: 0px;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+  <meta charset="UTF-8">
+  <title>Cập Nhật Khách Hàng</title>
+</head>
+<body>
+<div layout:fragment="main-content2">
+  <div class="container">
+    <h2>Cập Nhật Khách Hàng</h2>
+
+    <!-- Form cập nhật khách hàng -->
+    <form th:action="@{/admin/customer/update/{id}(id=${customer.id})}" th:object="${customer}" method="post" class="customer-form">
+      <input type="hidden" th:field="*{id}"/>
+
+      <label for="name_company">Công ty:</label>
+      <input type="text" id="name_company" th:field="*{name_company}" required>
+      <span class="error" th:if="${#fields.hasErrors('name_company')}" th:errors="*{name_company}"></span>
+
+      <label for="address">Địa chỉ:</label>
+      <input type="text" id="address" th:field="*{address}" required>
+      <span class="error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+
+      <label for="city">Thành phố:</label>
+      <input type="text" id="city" th:field="*{city}" required>
+      <span class="error" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></span>
+
+      <label for="region">Vùng:</label>
+      <input type="text" id="region" th:field="*{region}">
+
+      <label for="zipcode">Mã Bưu Chính:</label>
+      <input type="text" id="zipcode" th:field="*{zipcode}" required>
+      <span class="error" th:if="${#fields.hasErrors('zipcode')}" th:errors="*{zipcode}"></span>
+
+      <label for="country">Quốc gia:</label>
+      <input type="text" id="country" th:field="*{country}" required>
+      <span class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></span>
+
+      <button type="submit" class="btn-save">Cập Nhật</button>
+      <a href="/admin/customer" class="btn-cancel">Hủy</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>
+
+<!-- CSS -->
+<style>
+  body {
+    margin: 0;
+    background: #c5beaf;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    width: 50%;
+    margin: 20px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  .customer-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .customer-form label {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+
+  .customer-form input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 5px;
+  }
+
+  .error {
+    color: red;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .btn-save {
+    margin-top: 15px;
+    background-color: #28a745;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .btn-save:hover {
+    background-color: #218838;
+  }
+
+  .btn-cancel {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #fff;
+    background: #dc3545;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  .btn-cancel:hover {
+    background: #c82333;
+  }
+</style>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="https://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Khách Hàng</title>
+</head>
+<body>
+<div layout:fragment="main-content2">
+    <div class="container">
+        <h2>Danh Sách Khách Hàng</h2>
+
+        <!-- Nút Thêm Khách Hàng -->
+        <div class="add-customer">
+            <a th:href="@{/admin/customer/add}" class="btn-add">Thêm Khách Hàng</a>
+        </div>
+
+        <!-- Bảng danh sách khách hàng -->
+        <table class="customer-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Công ty</th>
+                <th>Địa chỉ</th>
+                <th>Thành phố</th>
+                <th>Vùng</th>
+                <th>Mã Bưu Chính</th>
+                <th>Quốc Gia</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="customer : ${customers}">
+                <td th:text="${customer.id}"></td>
+                <td th:text="${customer.name_company}"></td>
+                <td th:text="${customer.address}"></td>
+                <td th:text="${customer.city}"></td>
+                <td th:text="${customer.region}"></td>
+                <td th:text="${customer.zipcode}"></td>
+                <td th:text="${customer.country}"></td>
+                <td>
+                    <a th:href="@{/admin/customer/update/{id}(id=${customer.id})}" class="btn-edit">Sửa</a>
+                    <form th:action="@{/admin/customer/delete/{id}(id=${customer.id})}" method="post" class="inline-form">
+                        <button type="submit" class="btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa?');">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
+
+<!-- CSS ĐƯỢC ĐẶT DƯỚI THẺ </html> -->
+<style>
+    body {
+        margin: 0;
+        background: #c5beaf;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        width: 90%;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .add-customer {
+        text-align: right;
+        margin-bottom: 10px;
+    }
+
+    .btn-add {
+        display: inline-block;
+        background-color: #28a745;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .btn-add:hover {
+        background-color: #218838;
+    }
+
+    .customer-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .customer-table th, .customer-table td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .customer-table th {
+        background-color: #353839;
+        color: white;
+    }
+
+    .btn-edit, .btn-delete {
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        color: white;
+        display: inline-block;
+        font-size: 14px;
+    }
+
+    .btn-edit {
+        background-color: #007bff;
+    }
+
+    .btn-edit:hover {
+        background-color: #0056b3;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+        border: none;
+    }
+
+    .btn-delete:hover {
+        background-color: #c82333;
+    }
+
+    .inline-form {
+        display: inline;
+    }
+</style>
